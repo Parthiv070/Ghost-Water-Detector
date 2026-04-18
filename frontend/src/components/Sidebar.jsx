@@ -36,7 +36,7 @@ export default function Sidebar({ onLogout, user }) {
           padding: '12px 16px',
           color: '#e8e8e8',
           textDecoration: 'none',
-          border Radius: '4px',
+          borderRadius: '4px',
           marginBottom: '8px',
           transition: 'all 0.2s ease'
         }}
