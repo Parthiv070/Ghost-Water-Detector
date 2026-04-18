@@ -75,7 +75,7 @@ async def upload_pressure_data(
                     anomaly = Anomaly(
                         zone=reading_data.zone,
                         sensor_id=reading_data.sensor_id,
-                        anomaly_type="leak",  # Will be classified in Phase 2
+                        anomaly_type="burst",  # Default to burst, will be classified by ML in Phase 2.5
                         severity_score=float(detection['severity_score']),
                         latitude=0.0,  # Will be set by localization engine
                         longitude=0.0,  # Will be set by localization engine
@@ -119,31 +119,36 @@ async def get_anomalies(
     """
     Retrieve detected anomalies with optional filtering
     """
-    query = db.query(Anomaly)
-    
-    if zone:
-        query = query.filter(Anomaly.zone == zone.upper())
-    
-    if severity_min > 0:
-        query = query.filter(Anomaly.severity_score >= severity_min)
-    
-    anomalies = query.order_by(Anomaly.detected_at.desc()).limit(limit).all()
-    
-    return [
-        AnomalyResponse(
-            anomaly_id=a.anomaly_id,
-            zone=a.zone,
-            sensor_id=a.sensor_id,
-            anomaly_type=a.anomaly_type,
-            severity_score=a.severity_score,
-            latitude=a.latitude,
-            longitude=a.longitude,
-            segment_id=a.segment_id,
-            estimated_loss_lpd=a.estimated_loss_lpd,
-            detected_at=a.detected_at
-        )
-        for a in anomalies
-    ]
+    try:
+        query = db.query(Anomaly)
+        
+        if zone:
+            query = query.filter(Anomaly.zone == zone.upper())
+        
+        if severity_min > 0:
+            query = query.filter(Anomaly.severity_score >= severity_min)
+        
+        anomalies = query.order_by(Anomaly.detected_at.desc()).limit(limit).all()
+        
+        result = []
+        for a in anomalies:
+            result.append(AnomalyResponse(
+                anomaly_id=a.anomaly_id,
+                zone=a.zone,
+                sensor_id=a.sensor_id,
+                anomaly_type=a.anomaly_type,
+                severity_score=a.severity_score,
+                latitude=a.latitude,
+                longitude=a.longitude,
+                segment_id=a.segment_id,
+                estimated_loss_lpd=a.estimated_loss_lpd,
+                detected_at=a.detected_at
+            ))
+        
+        return result
+    except Exception as e:
+        logger.error(f"Error retrieving anomalies: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Error retrieving anomalies: {str(e)}")
 
 
 @router.get("/{anomaly_id}", response_model=AnomalyResponse)

@@ -55,13 +55,18 @@ class AnomalyUpdate(BaseModel):
     status: Optional[str] = None
     segment_id: Optional[str] = None
 
-class AnomalyResponse(AnomalyCreate):
-    id: int
-    anomaly_id: str
-    status: str
+class AnomalyResponse(BaseModel):
+    """Response schema for anomaly data"""
+    anomaly_id: Optional[int] = None
+    zone: str
+    sensor_id: int
+    anomaly_type: str  # burst, seepage, illegal_tap, meter_tamper
+    severity_score: float
+    latitude: float
+    longitude: float
+    segment_id: Optional[str] = None
+    estimated_loss_lpd: float = 0.0
     detected_at: datetime
-    created_at: datetime
-    updated_at: datetime
     
     class Config:
         from_attributes = True
