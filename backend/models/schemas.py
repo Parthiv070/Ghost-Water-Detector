@@ -19,7 +19,7 @@ class Token(BaseModel):
 # --- Pressure Reading Schemas ---
 class PressureReadingCreate(BaseModel):
     zone: str
-    sensor_id: str
+    sensor_id: int
     pressure_bar: float
     flow_lpm: float
     expected_pressure_bar: float
@@ -118,12 +118,14 @@ class WorkOrderResponse(BaseModel):
 
 # --- Dashboard Schemas ---
 class DashboardSummary(BaseModel):
-    active_anomalies_count: int
-    total_daily_loss_liters: int
-    anomalies_by_type: dict  # {"burst": 2, "seepage": 1, ...}
-    zones_summary: List[dict]  # [{"zone": "Z1", "loss": 5000, "count": 3}, ...]
-    today_date: datetime
-    system_status: str  # "healthy", "warning", "critical"
+    total_anomalies: int
+    critical_count: int
+    estimated_daily_loss_liters: float
+    pending_work_orders: int
+    completed_work_orders: int
+    zone_distribution: dict  # {"ZONE_A": 5, "ZONE_B": 3, ...}
+    type_distribution: dict  # {"burst": 2, "seepage": 3, ...}
+    last_update: datetime
 
 class ZoneSummary(BaseModel):
     zone: str
@@ -135,10 +137,11 @@ class ZoneSummary(BaseModel):
 # --- CSV Upload Schemas ---
 class CSVUploadResponse(BaseModel):
     status: str  # "processing", "success", "failed"
-    job_id: str
+    job_id: str = "default"  # Simple identifier, can be timestamp-based
     message: str
     anomalies_detected: Optional[int] = None
     records_processed: Optional[int] = None
+    total_readings: Optional[int] = None
 
 # --- History/Export Schemas ---
 class AnomalyHistoryQuery(BaseModel):

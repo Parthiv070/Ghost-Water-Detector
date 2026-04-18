@@ -84,9 +84,14 @@ async def root():
         "health": "/api/health"
     }
 
-# --- API Routes (to be imported) ---
-# These will be added in next steps:
-# from backend.routes import auth, anomalies, dispatch, dashboard, history, webhooks
+# --- API Routes ---
+from backend.routes.anomalies import router as anomalies_router
+from backend.routes.dashboard import router as dashboard_router
+
+# Include routers
+app.include_router(anomalies_router)
+app.include_router(dashboard_router)
+# TODO: Add auth, dispatch, history, webhooks routers in Phase 2/3
 
 # --- Error Handlers ---
 @app.exception_handler(HTTPException)
