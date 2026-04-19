@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_001",
+        "zone": "Z1",
+        "pipe_diameter_mm": 150,
+        "pipe_material": "asbestos_cement",
+        "length_m": 50,
+        "installed_year": 1995,
+        "pressure_rating_bar": 10,
+        "last_repair": "2020-03-15",
+        "leak_history": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.683, 23.082], [72.683, 23.0825]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_002",
+        "zone": "Z1",
+        "pipe_diameter_mm": 150,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2005,
+        "pressure_rating_bar": 16,
+        "last_repair": "2023-01-10",
+        "leak_history": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.6835, 23.0825], [72.6835, 23.083]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_003",
+        "zone": "Z1",
+        "pipe_diameter_mm": 200,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2010,
+        "pressure_rating_bar": 16,
+        "last_repair": null,
+        "leak_history": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.681, 23.081], [72.6815, 23.0815]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_004",
+        "zone": "Z1",
+        "pipe_diameter_mm": 100,
+        "pipe_material": "PVC",
+        "length_m": 50,
+        "installed_year": 2018,
+        "pressure_rating_bar": 10,
+        "last_repair": null,
+        "leak_history": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.684, 23.084], [72.6845, 23.0835]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_005",
+        "zone": "Z1",
+        "pipe_diameter_mm": 150,
+        "pipe_material": "asbestos_cement",
+        "length_m": 50,
+        "installed_year": 1990,
+        "pressure_rating_bar": 10,
+        "last_repair": "2021-06-20",
+        "leak_history": 5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.680, 23.080], [72.6805, 23.0805]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_006",
+        "zone": "Z1",
+        "pipe_diameter_mm": 200,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2015,
+        "pressure_rating_bar": 16,
+        "last_repair": "2022-11-05",
+        "leak_history": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.685, 23.085], [72.6855, 23.0855]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_101",
+        "zone": "Z2",
+        "pipe_diameter_mm": 150,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2012,
+        "pressure_rating_bar": 16,
+        "last_repair": "2023-05-15",
+        "leak_history": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.690, 23.090], [72.6905, 23.0895]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_102",
+        "zone": "Z2",
+        "pipe_diameter_mm": 200,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2008,
+        "pressure_rating_bar": 16,
+        "last_repair": "2023-02-28",
+        "leak_history": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.691, 23.091], [72.6915, 23.0905]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_103",
+        "zone": "Z2",
+        "pipe_diameter_mm": 150,
+        "pipe_material": "PVC",
+        "length_m": 50,
+        "installed_year": 2020,
+        "pressure_rating_bar": 10,
+        "last_repair": null,
+        "leak_history": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.689, 23.089], [72.6895, 23.0885]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_201",
+        "zone": "Z3",
+        "pipe_diameter_mm": 200,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2014,
+        "pressure_rating_bar": 16,
+        "last_repair": "2023-08-10",
+        "leak_history": 0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.688, 23.088], [72.6885, 23.0875]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_202",
+        "zone": "Z3",
+        "pipe_diameter_mm": 150,
+        "pipe_material": "ductile_iron",
+        "length_m": 50,
+        "installed_year": 2011,
+        "pressure_rating_bar": 16,
+        "last_repair": "2022-12-01",
+        "leak_history": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.687, 23.087], [72.6875, 23.0865]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment_id": "SEG_203",
+        "zone": "Z3",
+        "pipe_diameter_mm": 100,
+        "pipe_material": "asbestos_cement",
+        "length_m": 50,
+        "installed_year": 1998,
+        "pressure_rating_bar": 10,
+        "last_repair": "2021-09-22",
+        "leak_history": 7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[72.686, 23.086], [72.6865, 23.0855]]
+      }
+    }
+  ]
+}

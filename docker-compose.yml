@@ -1,0 +1,102 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ghostwater
+      POSTGRES_PASSWORD: ghostwater_dev
+      POSTGRES_DB: ghostwater
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghostwater"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    command: uvicorn app.main:socket_app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DATABASE_URL: postgresql+psycopg://ghostwater:ghostwater_dev@postgres:5432/ghostwater
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      JWT_SECRET: change_me_in_production_please
+      TWILIO_ACCOUNT_SID: PLACEHOLDER_TWILIO_SID
+      TWILIO_AUTH_TOKEN: PLACEHOLDER_TWILIO_TOKEN
+      TWILIO_WHATSAPP_FROM: whatsapp:+14155238886
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      MODEL_DIR: /app/models
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./backend/models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: ./backend
+    command: celery -A app.workers.celery_app.celery worker --loglevel=info
+    environment:
+      DATABASE_URL: postgresql+psycopg://ghostwater:ghostwater_dev@postgres:5432/ghostwater
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      JWT_SECRET: change_me_in_production_please
+      TWILIO_ACCOUNT_SID: PLACEHOLDER_TWILIO_SID
+      TWILIO_AUTH_TOKEN: PLACEHOLDER_TWILIO_TOKEN
+      TWILIO_WHATSAPP_FROM: whatsapp:+14155238886
+      MODEL_DIR: /app/models
+    volumes:
+      - ./backend:/app
+      - ./backend/models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  beat:
+    build: ./backend
+    command: celery -A app.workers.celery_app.celery beat --loglevel=info
+    environment:
+      DATABASE_URL: postgresql+psycopg://ghostwater:ghostwater_dev@postgres:5432/ghostwater
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      JWT_SECRET: change_me_in_production_please
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE: http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
